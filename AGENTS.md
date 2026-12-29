@@ -59,6 +59,9 @@ Each rule comes from one issue, and the later ones rely on it.
 - `npm run dev`: starts the site on `http://localhost:4321`.
 - `npm run build`: builds the site into `dist/`.
 - `npm run preview`: serves the built site.
+- `npm run lint`: looks for mistakes and accessibility problems with ESLint.
+- `npm run format`: formats every file with Prettier. `npm run format:check` only checks them.
+- `npm run check`: checks the types with `astro check`.
 - `npx commitlint --from origin/main`: checks the messages of the branch, as the CI does.
 
 A pull request that adds a command or changes a rule updates this file.
