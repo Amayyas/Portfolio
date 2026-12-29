@@ -55,4 +55,10 @@ Each rule comes from one issue, and the later ones rely on it.
 
 ## Commands
 
-None yet: #1 creates the project. A pull request that adds a command or changes a rule updates this file.
+- `npm ci`: installs the dependencies and turns on the commit message hook of `.githooks`.
+- `npm run dev`: starts the site on `http://localhost:4321`.
+- `npm run build`: builds the site into `dist/`.
+- `npm run preview`: serves the built site.
+- `npx commitlint --from origin/main`: checks the messages of the branch, as the CI does.
+
+A pull request that adds a command or changes a rule updates this file.
