@@ -1,0 +1,19 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+# release-please only uses its own token.
+permissions: {}
+
+jobs:
+  release-please:
+    name: Release Please
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned by commit: this action receives a token that can write to the repository.
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          # With the default token, the CI of the release pull request would wait for an approval.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
