@@ -64,4 +64,4 @@ Each rule comes from one issue, and the later ones rely on it.
 - `npm run check`: checks the types with `astro check`.
 - `npx commitlint --from origin/main`: checks the messages of the branch, as the CI does.
 
-A pull request that adds a command or changes a rule updates this file.
+A pull request that adds a command or changes a rule updates this file. One that changes the stack, a command or the way a release works updates `README.md` too.
