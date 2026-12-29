@@ -21,7 +21,7 @@ One issue = one session = one branch = one pull request. A new session knows onl
 
 ### Finish
 
-8. Commit, push the branch and open the pull request without asking first. Use the title given in the issue, write `Closes #<number>` and say how each criterion was checked. Then wait for the checks to pass.
+8. Commit, push the branch and open the pull request without asking first. Use the title given in the issue and follow `.github/pull_request_template.md`: `gh pr create --body` does not load it. Write `Closes #<number>` and say how each criterion was checked. Then wait for the checks to pass.
 9. If a later issue needs to know about a choice or a limit found on the way, say so in a comment on that issue.
 10. Give Amayyas the link, what to look at and the manual steps left, then stop. Amayyas merges every pull request, release ones included, and the next issue starts in a new session.
 
