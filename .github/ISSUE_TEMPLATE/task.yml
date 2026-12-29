@@ -1,0 +1,38 @@
+name: Task
+description: Something to add or change, delivered in one pull request
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and goal
+      description: Why this is needed, and what is true once it is done.
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      value: '- [ ] '
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: What can be checked for real. Remove the second list if nothing has to wait for the merge.
+      value: |
+        On the pull request:
+
+        - [ ] 
+
+        After the merge (reopen this issue if one of these fails):
+
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: The issues to close first. Once this one is created, add them to its "Blocked by" list too.
+      placeholder: '- #1'
