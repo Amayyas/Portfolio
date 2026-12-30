@@ -15,16 +15,21 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "astro build && playwright test",
+    "lighthouse": "astro build && lhci autorun"
   },
   "dependencies": {
     "astro": "^7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",

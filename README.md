@@ -8,6 +8,7 @@ The site is being built in the open, issue by issue, in the [`v1` milestone](htt
 
 - [Astro 7](https://astro.build) builds a static site, in strict TypeScript
 - ESLint, with accessibility rules, and Prettier
+- [Playwright](https://playwright.dev) and [axe](https://github.com/dequelabs/axe-core) test the built site on a computer and on a phone, and [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) scores every page
 - GitHub Actions for the checks, and [release-please](https://github.com/googleapis/release-please) for the releases
 
 ## Run it
@@ -32,6 +33,10 @@ The site is then on <http://localhost:4321>.
 | `npm run format`       | Formats every file                            |
 | `npm run format:check` | Checks the format without changing anything   |
 | `npm run check`        | Checks the types                              |
+| `npm test`             | Tests the pages and the links in browsers     |
+| `npm run lighthouse`   | Scores every page with Lighthouse             |
+
+`npm test` needs its browsers, to download once with `npx playwright install chromium webkit`. `npm run lighthouse` uses the Chrome of the computer.
 
 ## How a release works
 
