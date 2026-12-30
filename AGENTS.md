@@ -33,6 +33,7 @@ A session that has to stop halfway pushes its branch and says in a comment on th
 - release-please writes the version, `CHANGELOG.md`, the tags and the GitHub releases from these messages. Never edit them by hand.
 - `feat:`, `fix:` and `perf:` open a release pull request. `build:`, `ci:`, `docs:` and `test:` do not.
 - From #6 on, production follows the latest release, not `main`.
+- The rules of `main` are in `.github/rulesets/main.json`, and the README gives the command that applies them. The required checks are listed there by job name: a job that is renamed changes there too.
 - A required check never has a path filter: a pull request that skips it would wait for it for ever.
 
 ## Rules of the site

@@ -46,6 +46,20 @@ The site is then on <http://localhost:4321>.
 
 Nobody types a version number. Versions stay in 0.x until the `v1` milestone is finished.
 
+## Protection of `main`
+
+Nothing reaches `main` without a pull request and green checks, and nobody can bypass it. The rules are in [`.github/rulesets/main.json`](.github/rulesets/main.json), and GitHub does not read this file by itself. This command applies it the first time:
+
+```sh
+gh api repos/Amayyas/Portfolio/rulesets --method POST --input .github/rulesets/main.json
+```
+
+After a change, update the ruleset with the number that `gh ruleset list` gives:
+
+```sh
+gh api repos/Amayyas/Portfolio/rulesets/<number> --method PUT --input .github/rulesets/main.json
+```
+
 [AGENTS.md](AGENTS.md) describes the whole way of working, from the issue to the merge.
 
 ## Licence
