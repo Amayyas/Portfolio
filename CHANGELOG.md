@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.0](https://github.com/Amayyas/Portfolio/compare/v0.1.1...v0.2.0) (2026-12-30)
+
+
+### Features
+
+* add a 404 page ([d59f1ac](https://github.com/Amayyas/Portfolio/commit/d59f1acb898a79539b5705cd4ba1c0fd1ea0a05b))
+* deploy releases to Cloudflare Workers ([048c25d](https://github.com/Amayyas/Portfolio/commit/048c25d1ab315c16d91596b37385d2807f3f9443))
+* show the version on the page ([04cba9c](https://github.com/Amayyas/Portfolio/commit/04cba9c26fd388acb521fc40f899eee94db3a929))
+
 ## [0.1.1](https://github.com/Amayyas/Portfolio/compare/v0.1.0...v0.1.1) (2026-12-30)
 
 
