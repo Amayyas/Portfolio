@@ -50,7 +50,7 @@ Each rule comes from one issue, and the later ones rely on it.
 
 ## Tools
 
-- npm, Node 24, Astro 7, Tailwind CSS 4, ESLint 10, Prettier 3 and TypeScript 6.0. Stay on TypeScript 6.0 until `astro check` and typescript-eslint support 7.
+- npm, Node 24, Astro 7, Tailwind CSS 4, ESLint 10, Prettier 3, Playwright, Lighthouse CI and TypeScript 6.0. Stay on TypeScript 6.0 until `astro check` and typescript-eslint support 7.
 - These versions are recent: read their current documentation before writing configuration or using an API.
 
 ## Commands
@@ -62,6 +62,9 @@ Each rule comes from one issue, and the later ones rely on it.
 - `npm run lint`: looks for mistakes and accessibility problems with ESLint.
 - `npm run format`: formats every file with Prettier. `npm run format:check` only checks them.
 - `npm run check`: checks the types with `astro check`.
+- `npx playwright install chromium webkit`: downloads the browsers of the tests, once and after each update of Playwright.
+- `npm test`: builds the site, then checks every page with axe and follows every internal link, on a computer and on a phone. The report is in `playwright-report/`.
+- `npm run lighthouse`: builds the site, then fails if a page scores less than 90 in a Lighthouse category. It needs Chrome, and the report is in `lighthouse-report/`.
 - `npx commitlint --from origin/main`: checks the messages of the branch, as the CI does.
 
 A pull request that adds a command or changes a rule updates this file. One that changes the stack, a command or the way a release works updates `README.md` too.
