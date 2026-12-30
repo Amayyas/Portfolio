@@ -53,6 +53,7 @@ Each rule comes from one issue, and the later ones rely on it.
 
 - npm, Node 24, Astro 7, Tailwind CSS 4, ESLint 10, Prettier 3, Playwright, Lighthouse CI and TypeScript 6.0. Stay on TypeScript 6.0 until `astro check` and typescript-eslint support 7.
 - These versions are recent: read their current documentation before writing configuration or using an API.
+- The `overrides` of `package.json` force patched versions of `css-what` and `domutils`, because `svgo`, which comes with Astro, still asks for vulnerable ones. Remove them once `npm audit` finds nothing without them.
 
 ## Commands
 
