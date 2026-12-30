@@ -9,6 +9,7 @@ The site is being built in the open, issue by issue, in the [`v1` milestone](htt
 - [Astro 7](https://astro.build) builds a static site, in strict TypeScript
 - ESLint, with accessibility rules, and Prettier
 - [Playwright](https://playwright.dev) and [axe](https://github.com/dequelabs/axe-core) test the built site on a computer and on a phone, and [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) scores every page
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) hosts the site, set up in [`cloudflare.config.ts`](cloudflare.config.ts)
 - GitHub Actions for the checks, and [release-please](https://github.com/googleapis/release-please) for the releases
 
 ## Run it
@@ -42,7 +43,10 @@ The site is then on <http://localhost:4321>.
 
 1. Every commit follows [Conventional Commits](https://www.conventionalcommits.org). A hook checks the message on the computer, and the CI checks it again on the pull request.
 2. When a `feat:`, `fix:` or `perf:` commit reaches `main`, release-please opens a release pull request, or updates the one already open. It holds the next version number and the changelog.
-3. Merging that pull request creates the tag and the [GitHub release](https://github.com/Amayyas/Portfolio/releases).
+3. Merging that pull request creates the tag and the [GitHub release](https://github.com/Amayyas/Portfolio/releases), then moves the `production` branch to the released commit.
+4. Cloudflare builds and deploys `production`. The page shows the version that is online.
+
+Cloudflare builds every other branch as a preview, and comments on the pull request with its link. No Cloudflare secret is stored on GitHub. The Cloudflare check is not a required one, so that an outage there does not block a release.
 
 Nobody types a version number. Versions stay in 0.x until the `v1` milestone is finished.
 
