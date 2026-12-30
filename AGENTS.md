@@ -32,7 +32,7 @@ A session that has to stop halfway pushes its branch and says in a comment on th
 - Pull requests are merged with **Rebase and merge**, so every commit reaches `main` as it is written. Each one follows [Conventional Commits](https://www.conventionalcommits.org), and a correction goes into the commit it corrects.
 - release-please writes the version, `CHANGELOG.md`, the tags and the GitHub releases from these messages. Never edit them by hand.
 - `feat:`, `fix:` and `perf:` open a release pull request. `build:`, `ci:`, `docs:` and `test:` do not.
-- From #6 on, production follows the latest release, not `main`.
+- Production follows the `production` branch, not `main`. The release workflow moves it to each release: never push to it by hand. Cloudflare builds every other branch as a preview.
 - The rules of `main` are in `.github/rulesets/main.json`, and the README gives the command that applies them. The required checks are listed there by job name: a job that is renamed changes there too.
 - A required check never has a path filter: a pull request that skips it would wait for it for ever.
 
@@ -51,7 +51,7 @@ Each rule comes from one issue, and the later ones rely on it.
 
 ## Tools
 
-- npm, Node 24, Astro 7, Tailwind CSS 4, ESLint 10, Prettier 3, Playwright, Lighthouse CI and TypeScript 6.0. Stay on TypeScript 6.0 until `astro check` and typescript-eslint support 7.
+- npm, Node 24, Astro 7, the `cf` CLI of Cloudflare, Tailwind CSS 4, ESLint 10, Prettier 3, Playwright, Lighthouse CI and TypeScript 6.0. Stay on TypeScript 6.0 until `astro check` and typescript-eslint support 7.
 - These versions are recent: read their current documentation before writing configuration or using an API.
 - The `overrides` of `package.json` force patched versions of `css-what` and `domutils`, because `svgo`, which comes with Astro, still asks for vulnerable ones. Remove them once `npm audit` finds nothing without them.
 
