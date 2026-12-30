@@ -1,11 +1,6 @@
-import { globSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-
-// Read from the build, so that a page without any link to it is checked too.
-const pages = globSync('**/*.html', { cwd: 'dist' }).map(
-  (file) => '/' + file.replace(/(^|\/)index\.html$/, '$1'),
-);
+import { pages } from './pages';
 
 for (const path of pages) {
   test(`${path} has no accessibility violation`, async ({ page }) => {
