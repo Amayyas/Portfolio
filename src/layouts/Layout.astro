@@ -1,0 +1,73 @@
+---
+import { Font } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { version } from '../../package.json';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { getTexts } from '../i18n';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const locale = Astro.currentLocale!;
+const t = getTexts(locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      // Inline, so that the remembered theme is there before the first paint.
+      const applyTheme = () => {
+        try {
+          const theme = localStorage.getItem('theme');
+          if (theme) document.documentElement.dataset.theme = theme;
+        } catch {
+          // The browser refuses to read the storage: the site follows the system.
+        }
+      };
+      applyTheme();
+      // The Back button can restore a page as it was before the choice.
+      addEventListener('pageshow', applyTheme);
+    </script>
+    <Font cssVariable="--font-overpass" preload />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="absolute top-2 left-4 -translate-y-24 bg-paper px-4 py-2 focus:translate-y-0"
+    >
+      {t.skipLink}
+    </a>
+    <header class="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-x-4 px-4 pt-4">
+      <nav aria-label={t.navigation}>
+        <a
+          href={getRelativeLocaleUrl(locale)}
+          class="font-bold text-ink no-underline hover:underline"
+        >
+          {t.siteName}
+        </a>
+      </nav>
+      <ThemeToggle />
+    </header>
+    <main id="main" class="mx-auto w-full max-w-2xl grow px-4 py-16">
+      <slot />
+    </main>
+    <footer class="mx-auto w-full max-w-2xl px-4 pb-8 text-sm text-ink-soft">
+      <p>
+        {t.version} {version}
+      </p>
+    </footer>
+  </body>
+</html>

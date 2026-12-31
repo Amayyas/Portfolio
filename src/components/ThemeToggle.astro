@@ -1,0 +1,51 @@
+---
+import { getTexts } from '../i18n';
+
+const t = getTexts(Astro.currentLocale);
+---
+
+<button
+  type="button"
+  aria-label={t.darkTheme}
+  aria-pressed="false"
+  data-theme-toggle
+  class="-mr-2 grid size-12 shrink-0 cursor-pointer place-items-center rounded-full hover:text-line noscript:hidden"
+>
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6">
+    <circle
+      cx="12"
+      cy="12"
+      r="10"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+    ></circle>
+    <path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  // The inline script of the layout has already applied the remembered choice.
+  const root = document.documentElement;
+  const toggle = document.querySelector('[data-theme-toggle]')!;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+
+  const isDark = () =>
+    root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+  const announce = () => toggle.setAttribute('aria-pressed', `${isDark()}`);
+
+  announce();
+  system.addEventListener('change', announce);
+  addEventListener('pageshow', announce);
+
+  toggle.addEventListener('click', () => {
+    const theme = isDark() ? 'light' : 'dark';
+    root.dataset.theme = theme;
+    announce();
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // The browser refuses to store anything: the choice lasts as long as the page.
+    }
+  });
+</script>
