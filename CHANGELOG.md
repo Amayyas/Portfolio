@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/Amayyas/Portfolio/compare/v0.2.0...v0.3.0) (2026-12-31)
+
+
+### Features
+
+* serve the site on amayyas.me ([c5a4cd8](https://github.com/Amayyas/Portfolio/commit/c5a4cd8164a4c1a2fc350dc859f6f07df00d6e47))
+
 ## [0.2.0](https://github.com/Amayyas/Portfolio/compare/v0.1.1...v0.2.0) (2026-12-30)
 
 
