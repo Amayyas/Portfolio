@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/Amayyas/Portfolio/compare/v0.3.0...v0.4.0) (2026-12-31)
+
+
+### Features
+
+* **design:** add colour, type and spacing tokens ([f12fdf5](https://github.com/Amayyas/Portfolio/commit/f12fdf57e6f56864388d1cdf5634a1d5d36da300))
+
 ## [0.3.0](https://github.com/Amayyas/Portfolio/compare/v0.2.0...v0.3.0) (2026-12-31)
 
 
