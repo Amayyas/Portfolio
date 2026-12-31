@@ -20,7 +20,9 @@
     "lighthouse": "astro build && lhci autorun"
   },
   "dependencies": {
-    "astro": "^7.5.4"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.4",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -36,6 +38,7 @@
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.79.0"
   },

@@ -7,6 +7,8 @@ The site is being built in the open, issue by issue, in the [`v1` milestone](htt
 ## Stack
 
 - [Astro 7](https://astro.build) builds a static site, in strict TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com), with the colours, text sizes and spacing of the site in [`src/styles/global.css`](src/styles/global.css)
+- [Overpass](https://github.com/RedHatOfficial/Overpass), downloaded during the build and served by the site itself
 - ESLint, with accessibility rules, and Prettier
 - [Playwright](https://playwright.dev) and [axe](https://github.com/dequelabs/axe-core) test the built site on a computer and on a phone, and [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) scores every page
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) hosts the site, set up in [`cloudflare.config.ts`](cloudflare.config.ts)

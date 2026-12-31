@@ -1,4 +1,6 @@
 ---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
 ---
 
 <html lang="fr">
@@ -11,10 +13,11 @@
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <title>Page introuvable – Amayyas Aouadene</title>
     <meta name="description" content="Cette page n’existe pas." />
+    <Font cssVariable="--font-overpass" preload />
   </head>
   <body>
-    <main>
-      <h1>Page introuvable</h1>
+    <main class="mx-auto max-w-2xl px-4 py-16">
+      <h1 class="mb-4">Page introuvable</h1>
       <p>Cette page n’existe pas, ou n’existe plus.</p>
     </main>
   </body>

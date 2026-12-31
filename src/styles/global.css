@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/*
+ * The only file with colour codes. The contrast on `paper` is in brackets, light then dark.
+ * `light-dark()` follows `color-scheme`, set below, so a component never needs the `dark:` variant.
+ */
+@theme {
+  /* Only the tokens below exist: no default palette, text size or spacing. */
+  --color-*: initial;
+  --text-*: initial;
+  --spacing: initial;
+
+  --color-paper: light-dark(#f2f6fb, #0e1a30);
+  --color-ink: light-dark(#12233f, #e9f0fa); /* Text (14.5, 15.1) */
+  --color-ink-soft: light-dark(#4a5b78, #a9b8d0); /* Second text (6.3, 8.7) */
+  --color-line: light-dark(#1463db, #7fb0ff); /* Line, links (5.0, 7.9) */
+  --color-coral: light-dark(#e0512e, #ff8a66); /* Graphics only (3.6, 7.5) */
+  --color-sun: #ffc531; /* Decoration only, carries no meaning (1.5, 11.0) */
+
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.25;
+  /* From 320 px to 1280 px wide. In rem too, so that it follows the zoom of the text. */
+  --text-2xl: clamp(2.25rem, 1.75rem + 2.5vw, 3.75rem);
+  --text-2xl--line-height: 1.1;
+
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-24: 6rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-overpass);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-paper text-base text-ink;
+  }
+
+  h1 {
+    @apply text-2xl font-extrabold;
+  }
+
+  h2 {
+    @apply text-xl font-bold;
+  }
+
+  h3 {
+    @apply text-lg font-bold;
+  }
+
+  a {
+    @apply text-line underline underline-offset-4;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-line;
+  }
+}
