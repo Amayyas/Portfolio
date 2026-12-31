@@ -1,5 +1,7 @@
 ---
+import { Font } from 'astro:assets';
 import { version } from '../../package.json';
+import '../styles/global.css';
 ---
 
 <html lang="fr">
@@ -15,13 +17,14 @@ import { version } from '../../package.json';
       name="description"
       content="Le portfolio d’Amayyas Aouadene, bientôt en ligne."
     />
+    <Font cssVariable="--font-overpass" preload />
   </head>
   <body>
-    <main>
-      <h1>Amayyas Aouadene</h1>
+    <main class="mx-auto max-w-2xl px-4 py-16">
+      <h1 class="mb-4">Amayyas Aouadene</h1>
       <p>Mon portfolio arrive bientôt ici.</p>
     </main>
-    <footer>
+    <footer class="mx-auto max-w-2xl px-4 pb-8 text-sm text-ink-soft">
       <p>Version {version}</p>
     </footer>
   </body>

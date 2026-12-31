@@ -45,7 +45,8 @@ Each rule comes from one issue, and the later ones rely on it.
 - **Scope**: the site shows only the projects named in #13. About an employer, it says only what the LinkedIn profile already says.
 - **Languages**: the site is in French, with a warm and personal tone. Code, commits, issues and pull requests are in English.
 - **Texts**: interface texts live in a single module and content in `fr` folders, so that an English version can come after v1 without touching a component.
-- **Design**: every colour comes from the tokens of #8, and the tram line of #10 is the only animation.
+- **Design**: every colour, text size and space comes from the tokens of `src/styles/global.css`, the only file with colour codes. The default ones of Tailwind are turned off: a class such as `p-5` or `bg-red-500` does nothing. The tram line of #10 is the only animation.
+- **Themes**: a token holds its light and its dark value, so never use the `dark:` variant. The site follows the system, unless `<html>` has `data-theme="light"` or `data-theme="dark"`.
 - **Accessibility**: every page works in both themes, with the keyboard alone, at 320 px wide, at 200 % zoom and with reduced motion. It stays readable without JavaScript.
 - **Accounts and secrets**: Amayyas creates the accounts, the tokens and the secrets. Never ask for their value.
 
@@ -66,7 +67,7 @@ Each rule comes from one issue, and the later ones rely on it.
 - `npm run format`: formats every file with Prettier. `npm run format:check` only checks them.
 - `npm run check`: checks the types with `astro check`.
 - `npx playwright install chromium webkit`: downloads the browsers of the tests, once and after each update of Playwright.
-- `npm test`: builds the site, then checks every page with axe, its canonical URL and every internal link, on a computer and on a phone. The report is in `playwright-report/`.
+- `npm test`: builds the site, then checks every page with axe in both themes, its canonical URL, every internal link and that nothing comes from another domain, on a computer and on a phone. The report is in `playwright-report/`.
 - `npm run lighthouse`: builds the site, then fails if a page scores less than 90 in a Lighthouse category. It needs Chrome, and the report is in `lighthouse-report/`.
 - `npx commitlint --from origin/main`: checks the messages of the branch, as the CI does.
 
