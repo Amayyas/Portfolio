@@ -7,6 +7,7 @@ export default defineConfig({
   site: 'https://amayyas.me',
   // Already the default, but `cf build` only packages the site when it is written here.
   output: 'static',
+  i18n: { locales: ['fr'], defaultLocale: 'fr' },
   // Downloaded during the build, then served by the site itself.
   fonts: [
     {
